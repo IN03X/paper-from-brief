@@ -1,0 +1,4 @@
+interface:
+  display_name: "Paper from a Brief (0.2.3)"
+  short_description: "Draft and red-team academic papers with evidence audits, airy layouts, main-body tables, concrete visuals, and dual-reader review"
+  default_prompt: "Use $paper-from-brief to turn this research brief and raw evidence into a publication-grade paper."

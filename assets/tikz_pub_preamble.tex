@@ -1,0 +1,47 @@
+% Reusable publication-grade TikZ standalone preamble (Unified Times + Rougier/Nature craft).
+% Compile with xelatex so typography matches the manuscript's Times New Roman + newtxmath identically.
+% Design at exact final physical width (e.g. 16.6 cm for A4 single-col, 8.8 cm / 17.8 cm for IEEE)
+% so LaTeX includes the compiled PDF at scale=1.0 with zero font/stroke distortion.
+
+\documentclass[border=2pt]{standalone}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{newtxmath}
+\usepackage{amsmath,graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
+
+% Restrained, colorblind-safe publication palette (matching assets/pub_style.py)
+\definecolor{pubInk}{HTML}{111827}
+\definecolor{pubChrome}{HTML}{4A5568}
+\definecolor{pubRule}{HTML}{CBD5E1}
+\definecolor{pubSlate}{HTML}{1F3A52}
+\definecolor{pubTeal}{HTML}{157A6E}
+\definecolor{pubOchre}{HTML}{C26128}
+\definecolor{pubSteel}{HTML}{4A78A8}
+\definecolor{pubPlum}{HTML}{6B5B95}
+\definecolor{pubTintBlue}{HTML}{EEF4FA}
+\definecolor{pubTintTeal}{HTML}{EAF5F2}
+\definecolor{pubTintWarm}{HTML}{FDF2EC}
+\definecolor{pubTintGray}{HTML}{F8FAFC}
+
+% Clean, airy vector styles (shadowless, desaturated borders, generous padding)
+\tikzset{
+  >=Latex,
+  pubNode/.style={
+    rectangle, rounded corners=2.5pt,
+    draw=pubChrome!55, line width=0.5pt,
+    fill=white, text=pubInk,
+    inner sep=4.5pt, align=center,
+    font=\fontsize{8.5}{10}\selectfont
+  },
+  pubModuleBlue/.style={pubNode, fill=pubTintBlue, draw=pubSteel!65},
+  pubModuleTeal/.style={pubNode, fill=pubTintTeal, draw=pubTeal!65},
+  pubModuleWarm/.style={pubNode, fill=pubTintWarm, draw=pubOchre!65},
+  pubArrow/.style={-{Latex[length=4.5pt,width=3.2pt]}, draw=pubChrome, line width=0.65pt},
+  pubAccentArrow/.style={-{Latex[length=4.5pt,width=3.2pt]}, draw=pubOchre, line width=0.8pt},
+  pubLeader/.style={draw=pubChrome!80, line width=0.45pt},
+  pubHairline/.style={draw=pubRule, line width=0.4pt},
+  pubTitle/.style={text=pubInk, font=\fontsize{9}{10.5}\selectfont\bfseries},
+  pubSub/.style={text=pubChrome, font=\fontsize{7.5}{9}\selectfont},
+}
